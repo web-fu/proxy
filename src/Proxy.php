@@ -177,7 +177,7 @@ class Proxy
 
     /**
      * Check if a key exist and the value is initialised, failing if the key does not exist.
-     * Note: the value NULL is considered initialised
+     * Note: the value NULL is considered initialised.
      *
      * @param int|string $key
      *

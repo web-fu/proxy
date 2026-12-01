@@ -395,7 +395,7 @@ class ProxyTest extends TestCase
         ];
         yield 'class.key-exist.null' => [
             'element' => new class {
-                public ?int $property = null;
+                public int|null $property = null;
             },
             'key'      => 'property',
             'expected' => true,
