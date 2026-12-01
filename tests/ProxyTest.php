@@ -376,24 +376,31 @@ class ProxyTest extends TestCase
         /* @phpstan-ignore-next-line */
         $classWithDynamicProperties->property = 'foo';
 
-        yield 'array.true' => [
+        yield 'array.key-exist.not-null' => [
             'element'  => ['foo' => 1],
             'key'      => 'foo',
             'expected' => true,
         ];
-        yield 'array.false' => [
+        yield 'array.key-exist.null' => [
             'element'  => ['foo' => null],
             'key'      => 'foo',
-            'expected' => false,
+            'expected' => true,
         ];
-        yield 'class.property.true' => [
+        yield 'class.key-exist.not-null' => [
             'element' => new class {
                 public string $property = 'foo';
             },
             'key'      => 'property',
             'expected' => true,
         ];
-        yield 'class.property.false' => [
+        yield 'class.key-exist.null' => [
+            'element' => new class {
+                public ?int $property = null;
+            },
+            'key'      => 'property',
+            'expected' => true,
+        ];
+        yield 'class.key-exist.uninitialised' => [
             'element' => new class {
                 public string $property;
             },

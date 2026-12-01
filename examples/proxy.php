@@ -58,6 +58,7 @@ echo PHP_EOL;
 // Object
 $object = new class {
     public string $property = 'test';
+    public string $uninitializedProperty;
 
     public function method(): string
     {
@@ -79,6 +80,8 @@ echo PHP_EOL;
 echo $proxy->has('property'); // true
 echo PHP_EOL;
 echo $proxy->isInitialised('property'); // true
+echo PHP_EOL;
+echo $proxy->isInitialised('uninitializedProperty'); // false
 echo PHP_EOL;
 echo $proxy->has('method()'); // true
 echo PHP_EOL;

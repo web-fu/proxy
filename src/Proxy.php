@@ -176,7 +176,8 @@ class Proxy
     }
 
     /**
-     * Check if a key is initialised in the element, failing if the key does not exist.
+     * Check if a key exist and the value is initialised, failing if the key does not exist.
+     * Note: the value NULL is considered initialised
      *
      * @param int|string $key
      *
@@ -191,7 +192,7 @@ class Proxy
         }
 
         if (is_array($this->element)) {
-            return isset($this->element[$key]);
+            return true;
         }
 
         $key = (string) $key;
