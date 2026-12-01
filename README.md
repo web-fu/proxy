@@ -93,20 +93,4 @@ echo $proxy->isInitialised('uninitialised'); //false
 echo $proxy->dynamicKeysAllowed(); //false;
 ```
 
-## Creating and destroying keys
-```php
-$proxy->create('rol', 'foo');
-echo $element['rol']; //foo
-
-$proxy->unset('zod');
-var_dump($element); //['foo' => 'bar']
-```
-
-## Getting a proxy for a key
-```php
-$proxy->getProxy('zod')->set('baz', 'qux');
-echo $element['zod']['baz']; //qux
-``` 
-
-
 See `/examples` folder for full examples
